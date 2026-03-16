@@ -1,7 +1,7 @@
 from docx import Document
 
 # Load the Word document
-doc = Document("comments_output_1.docx")
+doc = Document("comments_output_v3.docx")
 
 # Access the first table
 table = doc.tables[0]
