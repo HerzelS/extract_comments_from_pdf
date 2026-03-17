@@ -105,4 +105,4 @@ def extract_comments_to_word(pdf_path, word_output_path):
 
 
 # Example usage - rename the file path as needed
-extract_comments_to_word("test_pdf/SAMM Evaluation Draft Evaluation Report 01.07 CLEAN#.pdf", "comments_output_v3.docx")
+extract_comments_to_word("test_pdf/SAMM Evaluation Draft Evaluation Report 01.07 CLEAN#.pdf", "comments/comments_output_v3.docx")
