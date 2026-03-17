@@ -1,59 +1,78 @@
-# PDF Comment Extractor to Word
+# PDF Report Converter
 
-This Python script extracts comments and highlighted text (as "comment scope") from a PDF file and exports them into a formatted Word document table.
+A Python toolkit for extracting comments and converting structured, numbered-paragraph PDFs into Word or Excel outputs. Designed for evaluation reports and similar documents, this project makes it easy to transform PDFs into editable formats for analysis and reporting.
 
-## Features
+---
 
-- Extracts annotations (comments) from PDF files
-- Captures the highlighted text as "Comment Scope"
-- Exports to a `.docx` Word document with a structured table
-- Includes author, page number, comment text, and placeholder for team responses
-- Outputs in **landscape orientation** for better readability
+## 🚀 Features
+- **Extract PDF comments to Word**  
+  Convert annotations and comments into a clean `.docx` file.
 
-## Example Output Table
+- **Convert numbered-paragraph PDFs to Word**  
+  Preserve paragraph numbering and structure when exporting to Word.
 
-| Author | Page | Paragraph | Comment Scope | Comment Text | Team Response |
-|--------|------|-----------|----------------|---------------|----------------|
+- **Convert numbered-paragraph PDFs to Excel**  
+  Each paragraph is placed in its own row for easy tabular analysis.
 
-## Requirements
+- **Interactive menu**  
+  Run the tool from the command line and choose your workflow.
 
-- Python 3.x
-- [PyMuPDF (`fitz`)](https://pymupdf.readthedocs.io/)
-- [python-docx](https://python-docx.readthedocs.io/)
+---
 
-Install dependencies:
-
-```bash
-pip install pymupdf python-docx
+## 📂 Project Structure
+```text
+├── code/
+│   ├── import_comments.py        # Extract comments from PDFs
+│   ├── pdf_to_word.py            # Convert numbered-paragraph PDFs to Word
+│   ├── pdf_to_excel.py           # Convert numbered-paragraph PDFs to Excel
+├── main.py                       # Interactive menu entry point
+├── requirements.txt              # Python dependencies
+└── README.md                     # Project documentation
 ````
 
-## Usage
+## ⚙️ Installation
+Clone the repo and install dependencies:
 
-```python
-from extract_comments import extract_comments_to_word
+````bash
+git clone https://github.com/your-username/pdf-report-converter.git
+cd pdf-report-converter
+pip install -r requirements.txt
+````
 
-extract_comments_to_word("your_file.pdf", "output_comments.docx")
-```
+## 🖥️ Usage
+Run the interactive menu:
 
-## Function Description
-```python
-def extract_comments_to_word(pdf_path, word_output_path):
-    """
-    Extracts comments and highlighted text from a PDF and writes them to a Word table.
+````bash
+python main.py
+````
 
-    Args:
-        pdf_path (str): Path to the input PDF file.
-        word_output_path (str): Path to the output Word (.docx) file.
-    """
-```
-## Notes
+You’ll be prompted to choose:
 
-* Only highlight annotations are currently supported for extracting the comment scope.
-* Paragraph information is marked as `N/A` since it's not natively tracked in PDFs.
-* The table includes a `Team Response` column for later collaboration or review.
+1. Extract comments from PDF to Word
+2. Convert numbered-paragraph PDFs to Word
+3. Convert numbered-paragraph PDFs to Excel
+4. Exit
 
-## License
+## 📦 Dependencies
+- pandas
+- pdfplumber
+- PyMuPDF
+- python-docx
+- openpyxl
+- tqdm
+- diskcache
+- ollama
 
-### MIT License
+## 📝 Example
+````bash
+python main.py
+# Select option 1
+# Enter: pdfs/sample.pdf
+# Output: extracted_comments.docx
+````
+## 🤝 Contributing
+Pull requests are welcome. For major changes, please open an issue first to discuss what you’d like to change.
 
+## 📄 License
+MIT License
 
