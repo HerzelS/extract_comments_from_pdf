@@ -3,6 +3,7 @@ from code import pdf_to_word
 from code.pdf_to_excel import PDFToExcelConverter
 from code.pdf_to_word import PDFToWordConverter
 from code.import_comments import PDFCommentExtractor
+from code.summary import CommentsSummarizer
 
 def main_menu():
     while True:
@@ -10,10 +11,11 @@ def main_menu():
         print("1: Extract comments from PDF to Word")
         print("2: Convert numbered-paragraph PDFs to Word")
         print("3: Convert numbered-paragraph PDFs to Excel")
-        print("4: Exit")
+        print("4: Summarize comments using OpenAI API")
+        print("5: Exit")
 
         # Extract comments from PDF and write to Word document
-        a = input("Enter your choice (1, 2, 3, or 4): ")
+        a = input("Enter your choice (1, 2, 3, 4, or 5): ")
 
         if a == "1":
             pdf_path = input("Enter the path to the PDF file: (Press enter to use default 'pdfs/sample.pdf') ")
@@ -41,12 +43,22 @@ def main_menu():
             if not output_folder:
                 output_folder = "numbered_paragraphs.xlsx"
             PDFToExcelConverter.convert_pdfs_to_excel_paragraphs(pdf_folder=pdf_folder, output_excel=output_folder)
-        
+            
         elif a == "4":
+            api_key = None  # Will be loaded from .env in CommentsSummarizer
+            summarizer = CommentsSummarizer(api_key=api_key)
+            comments_file = input("Enter the path to the Word document containing comments: (Press enter to use default 'comments/comments_output.docx') ")
+            if not comments_file:
+                comments_file = "comments/comments_output.docx"
+            comments = summarizer.load_comments_from_word(comments_file)
+            summary = summarizer.summarize_comments(comments)
+            print("\nSummary of Comments:\n")
+            print(summary)
+        elif a == "5":
             print("Exiting the program.")
             break
         else:
-            print("Invalid choice. Please enter 1, 2, 3, or 4.")
+            print("Invalid choice. Please enter 1, 2, 3, 4, or 5.")
             
 if __name__ == "__main__":
     main_menu()
